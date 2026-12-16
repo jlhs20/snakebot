@@ -26,6 +26,14 @@
 /processorParam:Version=3.8.5.1
 /build:apple.png
 
+#begin Arial.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.5.1
+/build:Arial.spritefont
+
 #begin blink.png
 /importer:TextureImporter
 /processor:TextureProcessor

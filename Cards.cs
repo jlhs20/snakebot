@@ -19,6 +19,8 @@ public class Cards
     private bool _running = false;
     private ContentManager _content;
     private const int _runLength = 5;
+    public int Rerolls = 10;
+    private bool _ready = false;
 
     public Cards(Snake snake)
     {
@@ -35,22 +37,30 @@ public class Cards
         // but for now we'll just pick randomly
         for (int i = 0; i < _hand.Length; i++)
         {
-            int t = _random.Next(0, 5);
+            int t = _random.Next(0, 13);
             switch (t)
             {
                 case 0:
+                case 1:
+                case 2:
                     _hand[i] = new Forward1();
                     break;
-                case 1:
+                case 3:
+                case 4:
+                case 5:
                     _hand[i] = new Forward2();
                     break;
-                case 2:
+                case 6:
+                case 7:
+                case 8:
                     _hand[i] = new Left();
                     break;
-                case 3:
+                case 9:
+                case 10:
+                case 11:
                     _hand[i] = new Right();
                     break;
-                case 4:
+                case 12:
                     _hand[i] = new Flip(); // in the future this should be a card you have to buy from the shop
                     break;
             }
@@ -160,7 +170,7 @@ public class Cards
                     _hand[_selectedIndex].MoveTo(_hand[_selectedIndex].Position + new Vector2(0, 64));
                 }
             }
-            if (keyboardState.IsKeyDown(Keys.Enter) && !_oldKeyboardState.IsKeyDown(Keys.Enter)) 
+            if (keyboardState.IsKeyDown(Keys.Enter) && !_oldKeyboardState.IsKeyDown(Keys.Enter) && _ready) 
             {
                 _running = true;
                 _hand[_selectedIndex].Selected = false;
@@ -168,6 +178,13 @@ public class Cards
                 _hand[_selectedIndex].Selected = true;
                 _hand[_selectedIndex].Execute(_snake);
                 _timer = 0.1f;
+            }
+            if (!keyboardState.IsKeyDown(Keys.Enter) && !_ready) _ready = true;
+            if (keyboardState.IsKeyDown(Keys.R) && !_oldKeyboardState.IsKeyDown(Keys.R) && Rerolls > 0)
+            {
+                Shuffle();
+                LoadContent(_content);
+                Rerolls--;
             }
         }
 
@@ -218,6 +235,11 @@ public class Cards
         }
 
         _oldKeyboardState = keyboardState;
+    }
+
+    public void CancelRun()
+    {
+        _running = false;
     }
 
     public void Draw(GameTime gameTime, SpriteBatch spriteBatch)
